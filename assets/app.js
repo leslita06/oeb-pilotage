@@ -234,14 +234,14 @@ function init(d){
   $('f-per').addEventListener('change', function(){ PER = this.value; render(); });
   $('f-prog').addEventListener('change', function(){ PROG = this.value; render(); });
   $('f-cli').addEventListener('change', function(){ CLI = this.value; render(); });
-  Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function(b){
+  Array.prototype.forEach.call(document.querySelectorAll('#b-chantier .seg button'), function(b){
     b.addEventListener('click', function(){
       IMM = b.getAttribute('data-i');
-      Array.prototype.forEach.call(document.querySelectorAll('.seg button'), function(x){ x.classList.toggle('on', x === b); });
+      Array.prototype.forEach.call(document.querySelectorAll('#b-chantier .seg button'), function(x){ x.classList.toggle('on', x === b); });
       renderChantier();
     });
   });
   render();
 }
-fetch('data/donnees.json?v=20261117a').then(function(r){ return r.json(); }).then(init);
+fetch('data/donnees.json?v=20261130a').then(function(r){ return r.json(); }).then(init);
 })();

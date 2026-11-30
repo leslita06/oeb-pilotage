@@ -8,7 +8,7 @@
 <link rel="icon" href="data:,">
 <link rel="preload" href="assets/Inter.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="assets/Montserrat-700.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=20261117a">
+<link rel="stylesheet" href="assets/style.css?v=20261130a">
 </head>
 <body>
 <div class="demo"><div class="wrap"><b>Données d'exemple</b><span class="sep"> · </span><span>montants, acquéreurs et dossiers sont inventés ; seuls les programmes et leurs localités sont ceux d'Open Eyes eBusiness</span></div></div>
@@ -54,6 +54,9 @@
 
   <section class="kpis" id="kpis"></section>
 
+  <section class="uc" id="uc"></section>
+
+
   <section class="block">
     <div class="bh"><span class="num">01</span><h2>Ventes et réservations</h2></div>
     <div class="grid2">
@@ -72,8 +75,27 @@
     </div>
   </section>
 
+
+  <section class="block" id="b-prospects">
+    <div class="bh"><span class="num">02</span><h2>Prospects repérés par l'agent</h2><span class="tag">Agent chasseur d'acquéreurs · 27 au 30 novembre</span></div>
+    <div class="grid3 g4" id="pr-k"></div>
+    <div class="grid2">
+      <div class="card">
+        <p class="cap">À rappeler en priorité <span class="chips" id="pr-chips"><button data-v="chaud" class="on">Chauds</button><button data-v="all">Tous</button></span></p>
+        <div class="leads" id="leads"></div>
+      </div>
+      <div class="card">
+        <p class="cap">Prospects par canal et par niveau <span class="leg"><i class="sw r"></i>Chaud <i class="sw o"></i>Tiède <i class="sw d2"></i>Froid ou hors cible</span></p>
+        <div class="ch ch-s"><canvas id="c-canal"></canvas></div>
+        <p class="cap cap2">Comment l'agent répond <span class="note">extrait, diaspora</span></p>
+        <div class="chat" id="chat"></div>
+      </div>
+    </div>
+    <p class="src">Personnes et conversations inventées. Aucun message ne part sans validation de l'équipe : l'agent prépare, un commercial reprend la main dès que le prospect est chaud.</p>
+  </section>
+
   <section class="block">
-    <div class="bh"><span class="num">02</span><h2>Stock de lots et de logements</h2></div>
+    <div class="bh"><span class="num">03</span><h2>Stock de lots et de logements</h2></div>
     <div class="card">
       <p class="cap">Lots et logements par programme <span class="leg"><i class="sw r"></i>Vendus <i class="sw o"></i>Réservés <i class="sw g"></i>Disponibles</span></p>
       <div class="stock" id="stock"></div>
@@ -81,7 +103,7 @@
   </section>
 
   <section class="block">
-    <div class="bh"><span class="num">03</span><h2>Encaissements et retards</h2></div>
+    <div class="bh"><span class="num">04</span><h2>Encaissements et retards</h2></div>
     <div class="grid3" id="enc-k"></div>
     <div class="grid2">
       <div class="card">
@@ -97,8 +119,55 @@
     </div>
   </section>
 
+
+  <section class="block" id="b-treso">
+    <div class="bh"><span class="num">05</span><h2>Trésorerie à 13 semaines</h2><span class="tag">Pièce « Encaisser », arrêtée au 26 novembre</span></div>
+    <div class="grid3 g4" id="tr-k"></div>
+    <div class="grid2">
+      <div class="card">
+        <p class="cap">Solde de fin de semaine <span class="chips" id="tr-chips"><button data-v="solde" class="on">Solde</button><button data-v="flux">Entrées et sorties</button></span></p>
+        <div class="ch"><canvas id="c-treso"></canvas></div>
+        <p class="note-b" id="tr-leg"></p>
+      </div>
+      <div class="card">
+        <p class="cap">Où part l'argent sur 13 semaines</p>
+        <div class="bars" id="tr-dec"></div>
+        <p class="cap cap2">Ce qui rentre</p>
+        <div class="bars" id="tr-enc"></div>
+      </div>
+    </div>
+    <p class="src">Indépendant des filtres. Échéances des acquéreurs reprises des échéanciers, retards comptés après relance, au-delà de 90 jours exclus ; loyers impayés non repris. Seuil d'alerte fixé à 80 millions de francs CFA, à confirmer par la direction.</p>
+  </section>
+
+  <section class="block" id="b-marche">
+    <div class="bh"><span class="num">06</span><h2>Veille du marché foncier</h2><span class="tag">Agent de veille · relevé du 30 novembre</span></div>
+    <div class="grid3 g4" id="mk-k"></div>
+    <div class="grid2">
+      <div class="card">
+        <p class="cap">Prix médian annoncé au m², par zone <span class="leg"><i class="sw k"></i>Marché <i class="sw o"></i>Prix OEB d'exemple</span></p>
+        <div class="ch ch-t"><canvas id="c-m2"></canvas></div>
+        <p class="note-b" id="m2-note"></p>
+      </div>
+      <div class="card">
+        <p class="cap">Annonces selon le statut du terrain <span class="leg"><i class="sw g2"></i>Sécurisé ou approuvé <i class="sw o"></i>En cours <i class="sw r"></i>Flou</span></p>
+        <div class="ch ch-t"><canvas id="c-secu"></canvas></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <p class="cap">Alertes de la semaine <span class="chips" id="al-chips"><button data-v="all" class="on">Toutes</button><button data-v="Prix">Prix</button><button data-v="Arnaque possible">Arnaques</button><button data-v="autre">Concurrence</button></span></p>
+        <div class="alerts" id="alerts"></div>
+      </div>
+      <div class="card">
+        <p class="cap">Concurrents et nouveaux lotissements <span class="chips" id="co-chips"><button data-v="Haute" class="on">Menace haute</button><button data-v="all">Tous</button></span></p>
+        <div class="comp" id="comp"></div>
+      </div>
+    </div>
+    <p class="src">Prix tels qu'annoncés publiquement (annonces en ligne, sites des promoteurs), non vérifiés sur pièce. Les prix d'OEB au m² viennent de la grille d'exemple : OEB ne les publie pas, ils sont à confirmer. Bingerville et Grand-Bassam : marché de terrains, OEB y vend des appartements.</p>
+  </section>
+
   <section class="block">
-    <div class="bh"><span class="num">04</span><h2>Dossiers fonciers, jusqu'à l'ACD</h2></div>
+    <div class="bh"><span class="num">07</span><h2>Dossiers fonciers, jusqu'à l'ACD</h2></div>
     <div class="grid2">
       <div class="card">
         <p class="cap">Terrains vendus, par étape du dossier d'arrêté de concession définitive <span class="note">situation au jour</span></p>
@@ -115,7 +184,7 @@
   </section>
 
   <section class="block" id="b-chantier">
-    <div class="bh"><span class="num">05</span><h2>Chantier Les Résidences Salomon</h2></div>
+    <div class="bh"><span class="num">08</span><h2>Chantier Les Résidences Salomon</h2></div>
     <div class="grid3" id="ch-k"></div>
     <div class="grid2">
       <div class="card">
@@ -132,7 +201,7 @@
   </section>
 
   <section class="block">
-    <div class="bh"><span class="num">06</span><h2>Gestion locative</h2></div>
+    <div class="bh"><span class="num">09</span><h2>Gestion locative</h2></div>
     <div class="grid3" id="loc-k"></div>
     <div class="grid2">
       <div class="card">
@@ -150,12 +219,13 @@
 <footer class="foot">
   <div class="wrap">
     <img src="assets/logo.png" alt="" class="flogo">
-    <p><strong>Données d'exemple.</strong> Les noms des programmes, leurs localités et les superficies des lots d'Élibou et de Toumodi Gogahi sont ceux publiés par Open Eyes eBusiness. Les prix, acquéreurs, versements, dossiers fonciers, avancements de chantier, baux et loyers sont inventés pour illustrer le tableau et ne correspondent à aucune personne.</p>
+    <p><strong>Données d'exemple.</strong> Les noms des programmes, leurs localités et les superficies des lots d'Élibou et de Toumodi Gogahi sont ceux publiés par Open Eyes eBusiness. Les prix de marché et les concurrents viennent d'un relevé public du 30 novembre 2026. Les prix d'OEB, acquéreurs, prospects, versements, dossiers fonciers, avancements de chantier, baux et loyers sont inventés pour illustrer le tableau et ne correspondent à aucune personne.</p>
     <p class="small">Montants en francs CFA. Le jour du tableau réel, chaque chiffre vient du registre des lots, des échéanciers et du suivi de chantier tenus par l'équipe.</p>
   </div>
 </footer>
 
 <script src="assets/chart.umd.min.js?v=4"></script>
-<script src="assets/app.js?v=20261117a"></script>
+<script src="assets/app.js?v=20261130a"></script>
+<script src="assets/v2.js?v=20261130a"></script>
 </body>
 </html>
